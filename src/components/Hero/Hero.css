@@ -1,0 +1,136 @@
+/* src/components/Hero/Hero.css */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-inkwell);
+  overflow: hidden;
+  padding: 0 6vw;
+}
+
+/* Giant background text */
+.hero__bg-text {
+  position: absolute;
+  font-family: var(--font-heading);
+  font-size: clamp(120px, 20vw, 260px);
+  font-weight: 300;
+  color: var(--color-burgundy);
+  opacity: 0.18;
+  white-space: nowrap;
+  pointer-events: none;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  letter-spacing: -0.04em;
+  user-select: none;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-body);
+  font-size: clamp(11px, 1.2vw, 13px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 1.5rem;
+}
+
+.hero__heading h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(56px, 9vw, 120px);
+  font-weight: 300;
+  line-height: 0.95;
+  color: var(--color-ivory);
+  display: block;
+}
+
+/* Italicise "in" for editorial feel */
+.hero__heading h1:nth-child(2) {
+  font-style: italic;
+  color: var(--color-sand);
+}
+
+.hero__cta {
+  display: flex;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: 2px;
+  transition: all 0.3s var(--transition-smooth);
+  cursor: none;
+}
+
+.btn--primary {
+  background: var(--color-gold);
+  color: var(--color-inkwell);
+}
+.btn--primary:hover {
+  background: var(--color-ivory);
+}
+
+.btn--ghost {
+  border: 1px solid rgba(245, 237, 215, 0.3);
+  color: var(--color-ivory);
+}
+.btn--ghost:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+/* Scroll hint */
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 6vw;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero__scroll-line {
+  width: 40px;
+  height: 1px;
+  background: var(--color-gold);
+  opacity: 0.5;
+}
+
+/* Marquee */
+.hero__marquee {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background: var(--color-burgundy);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero__marquee-inner {
+  white-space: nowrap;
+  animation: marquee 18s linear infinite;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+  opacity: 0.8;
+}

@@ -1,0 +1,101 @@
+/* Loader.css */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.loader__background {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #2b0000 0%, #1a0000 100%);
+  z-index: -1;
+}
+
+/* ── SVG Container ── */
+.loader__svg {
+  width: 420px;
+  height: 420px;
+  position: relative;
+  z-index: 10;
+}
+
+/* ── Image wrapper ── */
+.loader__image-wrapper {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.loader__image-circle {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(212, 175, 55, 0.4),
+    inset 0 0 30px rgba(212, 175, 55, 0.15);
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+}
+
+.loader__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(1.05) contrast(1.1);
+}
+
+/* ── Grain texture overlay ── */
+.loader__grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' seed='2' /%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ── Mobile optimizations ── */
+@media (max-width: 768px) {
+  .loader__svg {
+    width: 340px;
+    height: 340px;
+  }
+
+  .loader__image-wrapper {
+    width: 340px;
+    height: 340px;
+  }
+
+  .loader__image-circle {
+    width: 170px;
+    height: 170px;
+  }
+}
+
+@media (max-width: 480px) {
+  .loader__svg {
+    width: 280px;
+    height: 280px;
+  }
+
+  .loader__image-wrapper {
+    width: 280px;
+    height: 280px;
+  }
+
+  .loader__image-circle {
+    width: 140px;
+    height: 140px;
+  }
+}

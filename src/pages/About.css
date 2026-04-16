@@ -1,0 +1,171 @@
+/* src/pages/About.css */
+
+.about {
+  padding: var(--spacing-lg) 6vw;
+  background: var(--color-sand);
+}
+
+/* ── Two-column grid ── */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-bottom: 4.5rem;
+}
+
+@media (max-width: 860px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .about__image-wrap {
+    max-width: 100%;
+  }
+}
+
+/* ── Text column ── */
+.about__heading {
+  margin-bottom: 1.5rem;
+}
+
+.about__philosophy {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.85;
+  color: rgba(26, 10, 10, 0.7);
+  margin-bottom: 1.25rem;
+  max-width: 520px;
+}
+
+/* ── Stats ── */
+.about__stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(26, 10, 10, 0.12);
+}
+
+.about__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about__stat-num {
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--color-burgundy);
+  line-height: 1;
+}
+
+.about__stat-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(26, 10, 10, 0.45);
+}
+
+/* ── Image column ── */
+.about__image-col {
+  position: relative;
+  padding-top: 3rem;
+}
+
+.about__image-wrap {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 340px;
+}
+
+.about__image-placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: var(--color-burgundy);
+  border-radius: var(--border-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+/* When you have a real photo, add it as <img> inside .about__image-placeholder */
+.about__image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about__image-initial {
+  font-family: var(--font-heading);
+  font-size: 120px;
+  font-weight: 300;
+  color: rgba(245, 237, 215, 0.2);
+  user-select: none;
+}
+
+/* Gold offset frame */
+.about__image-frame {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  right: -1.5rem;
+  bottom: -1.5rem;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--border-radius-md);
+  opacity: 0.4;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Skills section ── */
+.about__skills-section {
+  padding-top: 4rem;
+  border-top: 1px solid rgba(26, 10, 10, 0.1);
+}
+
+.about__skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2.5rem;
+}
+
+.about__skill-group-title {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-inkwell);
+  margin-bottom: 1rem;
+}
+
+.about__skill-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about__skill-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: rgba(26, 10, 10, 0.65);
+}
+
+.about__skill-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  flex-shrink: 0;
+}
